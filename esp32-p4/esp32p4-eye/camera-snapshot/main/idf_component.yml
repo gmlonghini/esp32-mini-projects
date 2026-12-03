@@ -1,0 +1,4 @@
+dependencies:
+  espressif/esp32_p4_eye_noglib: 2.0.3
+  idf:
+    version: '>=5.5.0'
