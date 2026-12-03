@@ -1,0 +1,1 @@
+User Guide ESP32-P4-EYE: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-eye/user_guide.html
