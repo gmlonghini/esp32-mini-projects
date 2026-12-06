@@ -4,6 +4,10 @@ Aplicação simples para a ESP32-P4-EYE que detecta o pressionamento do botão s
 
 A câmera é inicializada pelo BSP da placa. A imagem é capturada em RGB565, ajustada para o tamanho do display e enviada diretamente ao LCD.
 
+## Demonstração
+
+![Demonstração do projeto](docs/demo.jpg)
+
 ## Ajustes manuais no `sdkconfig`
 
 - **Revisão mínima do chip: v1.0** (`CONFIG_ESP32P4_REV_MIN_FULL=100`)  
