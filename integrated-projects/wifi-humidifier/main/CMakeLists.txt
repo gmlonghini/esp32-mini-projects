@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "display.c"
+        "aht10.c"
+        "humidifier.c"
+        "web_server.c"
+    INCLUDE_DIRS "."
+    EMBED_TXTFILES
+        "web/index.html"
+        "web/style.css"
+    REQUIRES
+        esp_driver_i2c
+        esp_driver_gpio
+        esp_http_server
+        esp_netif
+        esp_wifi
+        nvs_flash
+)

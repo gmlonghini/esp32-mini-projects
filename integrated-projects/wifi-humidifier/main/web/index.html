@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <title>Umidificador | Controle local</title>
+  <link rel="stylesheet" href="/style.css?v=4">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5C16 3.5 7.5 13.1 7.5 19.1a8.5 8.5 0 0 0 17 0C24.5 13.1 16 3.5 16 3.5Z" fill="currentColor"/><path d="M12.4 20.4a4.1 4.1 0 0 0 3.6 2.2" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div><strong>Umidificador</strong><span>CONTROLE LOCAL</span></div>
+      </div>
+      <div id="connection" class="connection"><span></span><span id="connection-label">Conectando</span></div>
+    </header>
+
+    <main class="content">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">PAINEL DE CONTROLE</p>
+          <h1>Ambiente sob controle.</h1>
+          <p class="subtitle">Acompanhe as condições do ambiente e ajuste o funcionamento do umidificador.</p>
+        </div>
+        <div class="status-orb" aria-hidden="true"><span></span></div>
+      </section>
+
+      <section class="card status-card" aria-labelledby="status-title">
+        <div class="card-heading">
+          <div><p class="eyebrow">MONITORAMENTO</p><h2 id="status-title">Status atual</h2></div>
+          <span class="live-label"><span></span>Ao vivo</span>
+        </div>
+        <div class="metrics">
+          <div class="metric metric-highlight"><div class="metric-icon humidity-icon">%</div><div><span class="metric-label">Umidade relativa</span><strong id="humidity" class="metric-value">--</strong></div></div>
+          <div class="metric"><div class="metric-icon temperature-icon">°</div><div><span class="metric-label">Temperatura</span><strong id="temperature" class="metric-value">--</strong></div></div>
+          <div class="metric"><div class="metric-icon relay-icon">◌</div><div><span class="metric-label">Umidificador</span><strong id="relay" class="metric-value">--</strong></div></div>
+          <div class="metric"><div class="metric-icon mode-icon">≋</div><div><span class="metric-label">Modo ativo</span><strong id="modeStatus" class="metric-value">--</strong></div></div>
+        </div>
+        <div id="remaining" class="cycle-note"></div>
+      </section>
+
+      <form id="config" class="card config-card">
+        <div class="card-heading config-heading">
+          <div><p class="eyebrow">CONFIGURAÇÃO</p><h2>Como deseja operar?</h2><p class="card-description">Escolha um modo e salve para aplicar imediatamente.</p></div>
+        </div>
+
+        <div class="mode-selector" role="radiogroup" aria-label="Modo de operação">
+          <label class="mode-option"><input type="radio" name="mode" value="manual" checked><span class="mode-content"><span class="mode-symbol">↗</span><span><b>Manual</b><small>Controle direto</small></span></span></label>
+          <label class="mode-option"><input type="radio" name="mode" value="timed"><span class="mode-content"><span class="mode-symbol">◷</span><span><b>Temporizado</b><small>Ciclos programados</small></span></span></label>
+          <label class="mode-option"><input type="radio" name="mode" value="automatic"><span class="mode-content"><span class="mode-symbol">✦</span><span><b>Automático</b><small>Por umidade</small></span></span></label>
+        </div>
+
+        <section id="manual" class="mode-panel">
+          <div class="panel-copy"><span class="panel-kicker">CONTROLE DIRETO</span><h3>Ligue ou desligue quando quiser</h3><p>O relé acompanha o comando abaixo imediatamente.</p></div>
+          <label class="toggle-row"><span><b>Umidificador</b><small>Estado manual</small></span><input id="manual_on" type="checkbox"><i class="toggle" aria-hidden="true"><i></i></i></label>
+        </section>
+
+        <section id="timed" class="mode-panel hidden">
+          <div class="panel-copy"><span class="panel-kicker">CICLO PROGRAMADO</span><h3>Alterne automaticamente</h3><p>O ciclo começa ligado e alterna entre os dois períodos.</p></div>
+          <div class="field-grid">
+            <label class="field"><span>Tempo ligado</span><div><input id="on_seconds" type="number" min="1" max="86400" required><em>segundos</em></div></label>
+            <label class="field"><span>Tempo desligado</span><div><input id="off_seconds" type="number" min="1" max="86400" required><em>segundos</em></div></label>
+          </div>
+        </section>
+
+        <section id="automatic" class="mode-panel hidden">
+          <div class="panel-copy"><span class="panel-kicker">CONTROLE INTELIGENTE</span><h3>Mantenha a umidade desejada</h3><p>O umidificador funciona até alcançar o alvo definido.</p></div>
+          <div class="field-grid">
+            <label class="field"><span>Umidade alvo</span><div><input id="target_humidity" type="number" min="1" max="99" step=".1" required><em>%</em></div></label>
+            <label class="field"><span>Proteção contra ciclos rápidos</span><div><input id="saturation_seconds" type="number" min="0" max="86400" required><em>segundos</em></div></label>
+          </div>
+          <div class="info-note"><span>i</span><p>Define o tempo mínimo entre duas mudanças do relé para evitar liga/desliga repetitivo.</p></div>
+        </section>
+
+        <div class="form-footer"><p id="message" class="form-message"></p><button id="save-button" type="submit"><span>Salvar configuração</span><span class="button-arrow">→</span></button></div>
+      </form>
+
+      <footer>Acesso local via <b>Umidificador-ESP32</b><span>•</span> sem conexão com a internet</footer>
+    </main>
+  </div>
+  <noscript><div class="script-warning">Ative o JavaScript do navegador para usar o painel.</div></noscript>
+  <script type="text/javascript">
+  (function () {
+    "use strict";
+
+    function $(id) { return document.getElementById(id); }
+    var modes = ["manual", "timed", "automatic"];
+
+    function selectedMode() {
+      return document.querySelector("input[name=mode]:checked").value;
+    }
+
+    function updateSections() {
+      var mode = selectedMode();
+      modes.forEach(function (item) {
+        $(item).classList.toggle("hidden", item !== mode);
+      });
+    }
+
+    function modeName(mode) {
+      if (mode === "manual") return "Manual";
+      if (mode === "timed") return "Temporizado";
+      return "Automático";
+    }
+
+    function setConnection(online) {
+      $("connection").classList.toggle("online", online);
+      $("connection-label").textContent = online ? "Online" : "Sem conexão";
+    }
+
+    function request(method, url, body, callback) {
+      var xhr = new XMLHttpRequest();
+      xhr.open(method, url, true);
+      if (method === "POST") xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) callback(null, xhr);
+        else callback(new Error("HTTP " + xhr.status), xhr);
+      };
+      xhr.onerror = function () { callback(new Error("network"), xhr); };
+      xhr.send(body || null);
+    }
+
+    function refresh() {
+      request("GET", "/api/status?ts=" + new Date().getTime(), null, function (error, xhr) {
+        if (error) {
+          setConnection(false);
+          $("message").textContent = "Não foi possível atualizar o status.";
+          $("message").className = "form-message error";
+          return;
+        }
+
+        try {
+          var status = JSON.parse(xhr.responseText);
+          setConnection(true);
+          $("humidity").textContent = status.sensor_valid ? status.humidity_percent.toFixed(1) + " %" : "Sem leitura";
+          $("temperature").textContent = status.sensor_valid ? status.temperature_c.toFixed(1) + " °C" : "Sem leitura";
+          $("relay").textContent = status.relay_on ? "LIGADO" : "DESLIGADO";
+          $("relay").className = "metric-value " + (status.relay_on ? "ok" : "off");
+          $("modeStatus").textContent = modeName(status.mode);
+          $("remaining").textContent = status.mode === "timed" ? "Próxima mudança em " + status.timed_remaining_seconds + " s" : "";
+
+          if (!window.loaded) {
+            $("manual_on").checked = status.manual_on;
+            $("on_seconds").value = status.on_seconds;
+            $("off_seconds").value = status.off_seconds;
+            $("target_humidity").value = status.target_humidity;
+            $("saturation_seconds").value = status.saturation_seconds;
+            document.querySelector("input[name=mode][value=" + status.mode + "]").checked = true;
+            updateSections();
+            window.loaded = true;
+          }
+        } catch (parseError) {
+          setConnection(false);
+          $("message").textContent = "Resposta inválida do ESP32.";
+          $("message").className = "form-message error";
+        }
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("input[name=mode]"), function (input) {
+      input.addEventListener("change", updateSections);
+    });
+
+    $("config").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var button = $("save-button");
+      var message = $("message");
+      button.disabled = true;
+      button.querySelector("span:first-child").textContent = "Salvando...";
+      message.textContent = "";
+      message.className = "form-message";
+
+      var body = "mode=" + encodeURIComponent(selectedMode()) +
+        "&manual_on=" + encodeURIComponent($("manual_on").checked ? "1" : "0") +
+        "&on_seconds=" + encodeURIComponent($("on_seconds").value) +
+        "&off_seconds=" + encodeURIComponent($("off_seconds").value) +
+        "&target_humidity=" + encodeURIComponent($("target_humidity").value) +
+        "&saturation_seconds=" + encodeURIComponent($("saturation_seconds").value);
+
+      request("POST", "/api/config", body, function (error, xhr) {
+        button.disabled = false;
+        button.querySelector("span:first-child").textContent = "Salvar configuração";
+        if (error) {
+          message.textContent = "Não foi possível salvar a configuração.";
+          message.className = "form-message error";
+          return;
+        }
+        try {
+          var result = JSON.parse(xhr.responseText);
+          message.textContent = result.ok ? "Configuração aplicada com sucesso." : (result.error || "Erro ao salvar.");
+          message.className = "form-message " + (result.ok ? "success" : "error");
+          if (result.ok) window.loaded = false;
+        } catch (parseError) {
+          message.textContent = "Resposta inválida do ESP32.";
+          message.className = "form-message error";
+        }
+      });
+    });
+
+    updateSections();
+    setInterval(refresh, 1000);
+    refresh();
+  }());
+  </script>
+</body>
+</html>
